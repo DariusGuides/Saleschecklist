@@ -227,7 +227,7 @@ function feeScript(){
   const p=["Connection fees "+E("include GST")+" and are per attempt."];
   if(hasE())p.push(elecSentence());
   if(hasG())p.push("For gas, it’s "+gasShort()+".");
-  p.push("We don’t have an admin fee, so we pass on what the distributor charges us on your first bill.");
+  if(S.state!=="VIC")p.push("We don’t have an admin fee, so we pass on what the distributor charges us on your first bill.");
   return "“"+p.join(" ")+"”";
 }
 const MOVEIN_EXTRA={NSW:["For a basic or MRIM meter, keep "+E("clear access")+" to the meter for a few business days around the connection date."],"NSW|Ausgrid":["If it’s an Ausgrid basic or MRIM meter with no power, you must be "+E("on-site")+" on the day."],SA:["SAPN needs "+E("clear access")+" to the meter and the mains switch, even if the power is on. If there’s any access issue, tell us asap and we can ask them to call you 30 minutes before they arrive."]};
@@ -260,19 +260,12 @@ const SECTIONS=[
   {id:"addr",t:"Call type",k:"do",picker:true,text:()=>"Set the call type."},
   {id:"fees",t:"Connection fees",k:"say",only:"movein",show:()=>!!S.picked.journey,text:feeScript}]},
  {id:"rates",title:"Confirm the rates",items:[
-  {id:"rates",t:"GST & discounts",k:"say",text:()=>"“All prices "+E("include GST")+" and may be before discount. Conditional discounts come off your supply and usage charges.”"},
-  {id:"accept",t:"Happy to go ahead?",k:"ask",text:()=>"“Are you happy with those rates and ready to go ahead?”",
-   opts:[["yes","Accepted"],["no","Declined"]],
-   guide:a=>a==="no"?alertHTML("amb","Customer hasn’t accepted. Don’t proceed with the sign-up."):""}]},
+  {id:"rates",t:"GST & discounts",k:"say",text:()=>"“All prices "+E("include GST")+" and may be before discount. Conditional discounts come off your supply and usage charges.”"}]},
  {id:"signup",title:"Sign them up",items:[
   {id:"id",t:"ID",k:"ask",text:()=>"“Can I please get one point of ID, like your licence or Medicare card?”"},
   {id:"ls",t:"Life support",k:"ask",text:()=>"“Does anyone at the property use "+E("life support")+" equipment?”",
-   opts:[["yes","Yes"],["no","No"]],
-   pre:()=>alertHTML("amb","If yes, Life Support must be ticked. No exceptions."),
-   guide:a=>a==="yes"?alertHTML("red",LS_RULES):""},
-  {id:"conc",t:"Concession card",k:"ask",text:()=>"“Does anyone in the household have a "+E("concession card")+"?”",
-   opts:[["yes","Yes"],["no","No"]],
-   guide:a=>a==="yes"?alertHTML("grn","Record the concession card details in the portal."):""}]},
+   note:()=>alertHTML("amb","<b>If yes:</b> tick ‘YES’ for Life Support, no exceptions. Same-day re-en and we’re not FRMP: reject the customer (use Need to Reject??).")},
+  {id:"conc",t:"Concession card",k:"ask",text:()=>"“Does anyone in the household have a "+E("concession card")+"?”"}]},
  {id:"next",title:"What happens next",items:[
   {id:"power",t:"Power on?",k:"ask",only:"movein",show:()=>hasE(),text:()=>"“Is the power currently on at the property?”",
    opts:[["on","On"],["off","Off"],["unknown","Unknown"]],
@@ -281,7 +274,8 @@ const SECTIONS=[
     const p=[];
     if(!mv()){p.push("“We will transfer "+(S.fuel==="elec"?"power within "+E("2 business days"):S.fuel==="gas"?"gas within "+E("3 weeks"):"power within "+E("2 business days")+" and gas within "+E("3 weeks"))+". We will cancel with your previous company so you don’t have to.”")}
     if(mv()&&hasE()&&(S.ans.power==="off"||S.ans.power==="unknown"))p.push("“We will need the "+E("main switches OFF")+" if there is no power supply. If it’s on, we don’t need them off.”");
-    p.push("“Please make sure there is "+E("clear access")+" to your meter"+(hasE()&&hasG()?"s":"")+". They will visit to read the meter to "+(mv()?"activate your account.":"start the transfer.")+(mv()&&moveinExtras().length?" "+moveinExtras().join(" "):"")+"”");
+    const acc=hasG()||!isSmart();
+    if(acc||(mv()&&moveinExtras().length))p.push("“"+(acc?"Please make sure there is "+E("clear access")+" to your "+(hasE()&&isSmart()?"gas meter":"meter"+(hasE()&&hasG()?"s":""))+". They will visit to read "+(hasE()&&isSmart()?"it":"the meter")+" to "+(mv()?"activate your account.":"start the transfer."):"")+(mv()&&moveinExtras().length?(acc?" ":"")+moveinExtras().join(" "):"")+"”");
     p.push("“We will confirm by email and SMS when it’s done, with your "+E("meter numbers")+". Please check they match exactly what the physical meters display.”");
     return p.map(x=>"<p>"+x+"</p>").join("")}}]},
  {id:"live",title:"When your account is live",items:[
