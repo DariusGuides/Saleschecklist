@@ -7,306 +7,409 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE: bright, quick, confident — a live-call helper you glance at mid-sentence
-   IDEA: a newsroom teleprompter: the line to say is huge, everything else is a quiet cue
-   PICTURE: the gradient "say this" card is the hero of every stage
-   COLOUR+TYPE: brand pink #EF1285, coral #F45D67, orange #FEA14F on white; Space Grotesk + Inter
-   LAYOUT: stage rail left, teleprompter centre, progress + notes right; stacks on phones */
-:root{color-scheme:light dark;--pink:#EF1285;--coral:#F45D67;--orange:#FEA14F;
---bg:light-dark(#FFFFFF,#1F0B16);--panel:light-dark(#FFFFFF,#2A1120);--tint:light-dark(#FFF3EA,#3A1A22);--tint2:light-dark(#FFEAF4,#3A1430);
---ink:light-dark(#C2106E,#FFD3E8);--muted:light-dark(#A0587D,#E8A9C8);--line:light-dark(rgba(239,18,133,.16),rgba(255,160,200,.18));
---grad:linear-gradient(110deg,#EF1285 0%,#F45D67 60%,#FEA14F 100%)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--pink:#EF1285;--coral:#F45D67;--orange:#FEA14F;
+--grad:linear-gradient(110deg,#EF1285 0%,#F45D67 60%,#FEA14F 100%);
+--bg:#FFF8FA;--panel:#FFFFFF;--tint:#FFF3EA;--tint2:#FFEAF4;--ink:#3B1230;--ink2:#7A4A66;--muted:#A0587D;--line:rgba(239,18,133,.16);
+--amber:#B45309;--amber-bg:#FFFBEB;--amber-line:#FDE68A;--red:#B91C1C;--red-bg:#FEF2F2;--red-line:#FECACA;--green:#15803D;--green-bg:#F0FDF4}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-button{font:inherit;color:inherit;cursor:pointer}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
 :focus-visible{outline:3px solid var(--coral);outline-offset:2px;border-radius:10px}
+svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
 .top{background:var(--grad);color:#fff;display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:14px max(3vw,16px)}
-.top h1{margin:0;font:700 20px/1 "Space Grotesk",sans-serif}
-.chip{padding:7px 12px;border-radius:10px;border:2px solid rgba(255,255,255,.7);font-weight:700;font-size:14px}
-.timer{background:#fff;color:#C2106E;padding:7px 12px;border-radius:10px;font-weight:800;font-variant-numeric:tabular-nums}
-.top .sp{margin-left:auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.btn-w{border:0;background:#fff;color:#C2106E;font-weight:800;padding:9px 14px;border-radius:10px;min-height:40px}
-.wrap{display:grid;grid-template-columns:210px minmax(0,1fr) 360px;gap:0;max-width:1400px;margin:0 auto;min-height:calc(100vh - 70px)}
+.top h1{margin:0;font:700 21px/1 "Space Grotesk",sans-serif}
+.sp{margin-left:auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.chip{padding:7px 12px;border-radius:10px;border:2px solid rgba(255,255,255,.7);font-weight:700;font-size:15px}.chip:empty{display:none}
+.timer{background:#fff;color:#C2106E;padding:7px 12px;border-radius:10px;font-weight:800;font-variant-numeric:tabular-nums;font-size:15px}
+.btn-w{background:#fff;color:#C2106E;font-weight:800;padding:9px 14px;border-radius:10px;min-height:40px;font-size:15px}
+
+.wrap{display:grid;grid-template-columns:240px minmax(0,1fr) 420px;max-width:1600px;margin:0 auto;min-height:calc(100vh - 70px)}
 .rail{border-right:2px solid var(--line);padding:22px 16px;display:flex;flex-direction:column;gap:6px}
 .rail h2,.side h2{font-size:12px;font-weight:800;letter-spacing:.1em;margin:0 0 6px;color:var(--muted)}
-.stg{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:12px;border:0;background:none;text-align:left;font-weight:600;min-height:44px}
-.stg .n{font:700 13px "Space Grotesk",monospace;width:22px}
+.stg{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:12px;text-align:left;font-weight:600;font-size:16px;min-height:46px;color:var(--ink)}
+.stg:hover{background:var(--tint2)}
+.stg .n{font:700 13px "Space Grotesk",monospace;width:22px;color:var(--muted)}
 .stg .ok{margin-left:auto;width:22px;height:22px;border-radius:50%;background:var(--orange);color:#fff;display:none;place-items:center;font-size:12px;font-weight:800}
 .stg.done .ok{display:grid}
-.stg.cur{background:var(--grad);color:#fff;font-weight:800;box-shadow:0 8px 18px -10px rgba(239,18,133,.9)}
+.stg .md{margin-left:auto;width:10px;height:10px;border-radius:50%;background:#F59E0B;display:none}
+.stg.miss:not(.done) .md{display:block}
+.stg.cur{background:var(--grad);color:#fff;font-weight:800;box-shadow:0 8px 18px -10px rgba(239,18,133,.9)}.stg.cur .n{color:#fff}
 .tip{margin-top:auto;background:var(--tint);border-radius:14px;padding:12px;font-size:13px;line-height:1.5;color:var(--muted)}
 kbd{background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:0 5px;font:600 12px Inter}
-main{padding:26px clamp(16px,3vw,40px) 120px;display:flex;flex-direction:column;gap:16px}
+
+main{padding:26px clamp(16px,3vw,40px) 80px;display:flex;flex-direction:column;gap:16px}
 .hd{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
 .hd small{font:700 14px "Space Grotesk",monospace;color:var(--coral)}
-.hd h2{margin:0;font:700 clamp(28px,3.4vw,38px)/1.05 "Space Grotesk",sans-serif;color:var(--pink);text-wrap:balance}
-.row{display:flex;gap:14px;align-items:flex-start;background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:14px 16px;cursor:pointer;transition:background .2s,border-color .2s}
+.hd h2{margin:0;font:700 clamp(28px,3.2vw,38px)/1.05 "Space Grotesk",sans-serif;color:var(--pink)}
+.list{display:flex;flex-direction:column;gap:14px}
+
+.row{display:flex;gap:14px;align-items:flex-start;background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:14px 16px;transition:background .2s,border-color .2s,opacity .2s}
+.row.tap{cursor:pointer}
+.row.next{border-color:rgba(239,18,133,.45);box-shadow:0 10px 26px -18px rgba(239,18,133,.7)}
+.row.miss{border-color:#F59E0B}
 .row.done{background:var(--tint2);border-color:transparent}
-.row.done .t{text-decoration:line-through;opacity:.7}
-.box{flex:none;width:30px;height:30px;border-radius:50%;border:2.5px solid var(--coral);display:grid;place-items:center;margin-top:1px}
-.row.done .box{background:var(--grad);border-color:transparent}
-.box svg{width:16px;height:16px;stroke:#fff;stroke-width:3;fill:none;opacity:0}.row.done .box svg{opacity:1}
+.box{flex:none;width:30px;height:30px;border-radius:50%;border:2.5px solid var(--coral);display:grid;place-items:center;margin-top:2px;transition:background .2s,transform .2s}
+.box svg{width:16px;height:16px;stroke:#fff;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round;opacity:0;transition:opacity .2s}
+.row.done .box{background:var(--grad);border-color:transparent}.row.done .box svg{opacity:1}
+.row.pop .box{animation:pop .22s ease}@keyframes pop{50%{transform:scale(1.2)}}
 .body{flex:1;display:flex;flex-direction:column;gap:10px}
 .t{font-weight:700;font-size:17px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.tag{font-size:12px;font-weight:800;padding:2px 9px;border-radius:7px;background:var(--tint2);color:var(--pink)}
-.tag.Important{background:var(--tint);color:#B85A00}.tag.Safety{background:var(--orange);color:#fff}
-.say{background:linear-gradient(120deg,#EF1285,#F45D67);color:#fff;border-radius:18px;padding:18px 22px;box-shadow:0 16px 30px -22px rgba(239,18,133,.9)}
-.say b.l{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.12em;background:#fff;color:#C2106E;padding:4px 9px;border-radius:7px;margin-bottom:8px}
-.say p{margin:0;font-size:clamp(19px,1.9vw,24px);line-height:1.5;font-weight:600}
-.say p+p{margin-top:12px}
-.say strong{font-weight:800;text-decoration:underline;text-decoration-color:rgba(255,255,255,.55);text-underline-offset:4px}
-.cue{background:var(--tint);border-radius:14px;padding:10px 14px;font-size:15px;line-height:1.55;color:var(--muted)}
-.cue b{color:var(--ink)}.cue ul{margin:4px 0 0;padding-left:18px}
-.pick{background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:16px;display:grid;gap:12px;cursor:default}
-.pk{display:grid;gap:6px}.pk>span{font-size:13px;font-weight:700;color:var(--muted)}
+.row.done .t>span:first-child{text-decoration:line-through;opacity:.7}
+.tag{font-size:12px;font-weight:800;padding:2px 9px;border-radius:7px}
+.tag.amb{background:var(--amber-bg);color:var(--amber);border:1px solid var(--amber-line)}
+
+.say{background:linear-gradient(120deg,#EF1285,#F45D67);color:#fff;border-radius:18px;padding:16px 22px;box-shadow:0 16px 30px -22px rgba(239,18,133,.9);transition:background .2s,color .2s}
+.ask{background:var(--panel);color:var(--ink);border:2.5px solid var(--coral);border-radius:18px;padding:14px 20px}
+.say b.l,.ask b.l{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.12em;padding:4px 9px;border-radius:7px;margin-bottom:8px}
+.say b.l{background:#fff;color:#C2106E}.ask b.l{background:var(--coral);color:#fff}
+.say p,.ask p{margin:0;font-size:clamp(20px,1.7vw,25px);line-height:1.45;font-weight:600}
+.say p+p,.ask p+p{margin-top:10px}
+.say .em{font-weight:800;text-decoration:underline;text-decoration-color:rgba(255,255,255,.55);text-underline-offset:4px}
+.ask .em{font-weight:800;color:var(--pink)}
+.row.done .say{background:#F9DCEA;color:#9C5A7C;box-shadow:none}
+.row.done .ask{border-color:#F3C4D9;color:#9C5A7C}
+.row.done .say p,.row.done .ask p{text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:rgba(156,90,124,.7)}
+.row.done .say b.l{background:#C2106E;color:#fff}
+.row.done .say .em,.row.done .ask .em{color:inherit;text-decoration:none}
+
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opt{border:2px solid var(--line);background:var(--panel);border-radius:12px;padding:8px 18px;font-weight:700;font-size:16px;min-height:44px}
+.opt:hover{border-color:rgba(239,18,133,.45)}
+.opt[aria-pressed=true]{background:var(--grad);border-color:transparent;color:#fff}
+.alert{display:flex;gap:8px;font-size:16px;line-height:1.5;padding:10px 14px;border-radius:12px}
+.alert svg.i{margin-top:3px}
+.alert.amb{background:var(--amber-bg);color:#7C2D12;border:1px solid var(--amber-line)}.alert.amb svg{color:var(--amber)}
+.alert.red{background:var(--red-bg);color:#7F1D1D;border:1px solid var(--red-line)}.alert.red svg{color:var(--red)}
+.alert.grn{background:var(--green-bg);color:#14532D;border:1px solid #BBF7D0}.alert.grn svg{color:var(--green)}
+.alert ul{margin:4px 0 0;padding-left:18px}
+.note{font-size:15px;color:var(--ink2)}
+
+.pick{background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:16px;display:grid;gap:12px}
+.pk{display:grid;gap:6px}.pk>span{font-size:14px;font-weight:700;color:var(--muted)}
+.pk.need>span{color:var(--pink)}
 .seg{display:flex;gap:6px;flex-wrap:wrap}
-.seg button{border:2px solid var(--line);background:var(--panel);border-radius:12px;padding:8px 14px;font-weight:700;min-height:42px}
+.seg button{border:2px solid var(--line);background:var(--panel);border-radius:12px;padding:8px 14px;font-weight:700;font-size:16px;min-height:44px}
 .seg button[aria-pressed=true]{background:var(--grad);border-color:transparent;color:#fff}
-.seg button{display:inline-flex;align-items:center;gap:8px}.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.info{margin:2px 0 0;display:flex;gap:10px;align-items:center;color:var(--muted);font-size:15px}.info b{color:var(--ink)}.info em{font-style:normal}
-.info span{flex:none;width:24px;height:24px;border-radius:50%;background:var(--pink);color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px}
-.dots{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.dots button{width:36px;height:36px;border-radius:50%;border:2px solid var(--line);background:var(--panel);font-weight:800;font-size:14px}
-.dots button.dn{background:var(--tint2);border-color:transparent}.dots button.on{background:var(--grad);color:#fff;border-color:transparent}.dots span{margin-left:6px;font-weight:700;color:var(--muted);font-size:14px}
-.one{display:flex;flex-direction:column;gap:14px;animation:in .3s ease}@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.one .say p{font-size:clamp(22px,2.3vw,30px)}
-.inav{display:flex;gap:10px}.inav .next{flex:0 1 auto;padding:12px 22px}
-.side{border-left:2px solid var(--line);padding:22px 18px;display:flex;flex-direction:column;gap:16px;position:sticky;top:0;align-self:start;height:calc(100vh - 70px)}
-.pct{font:700 48px/1 "Space Grotesk",monospace;color:var(--pink)}
-.bar{height:10px;border-radius:99px;background:var(--tint);overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--grad);transition:width .4s}
-textarea{width:100%;min-height:150px;border:2px solid var(--line);border-radius:14px;padding:10px;font:16px/1.5 Inter;background:var(--panel);color:var(--ink);resize:vertical}
-.nav{display:flex;gap:10px;margin-top:auto}
-.next{flex:1;border:0;border-radius:14px;padding:14px;background:var(--grad);color:#fff;font-weight:800;min-height:48px;box-shadow:0 12px 24px -12px rgba(239,18,133,.8)}
-.back{border:2px solid var(--line);background:var(--panel);border-radius:14px;padding:12px 16px;font-weight:700;min-height:48px}
+
+.inav{display:flex;gap:10px;flex-wrap:wrap}
+.next-b{border-radius:14px;padding:13px 22px;background:var(--grad);color:#fff;font-weight:800;min-height:48px;box-shadow:0 12px 24px -12px rgba(239,18,133,.8)}
+.back-b{border:2px solid var(--line);background:var(--panel);border-radius:14px;padding:12px 16px;font-weight:700;min-height:48px}
 .fin{background:var(--grad);color:#fff;border-radius:22px;padding:26px}.fin h3{margin:0 0 6px;font:700 28px "Space Grotesk"}
-.miss{background:var(--panel);color:var(--ink);border-radius:14px;padding:12px 14px;margin-top:12px}
-.list{display:flex;flex-direction:column;gap:6px}
-.list .row{padding:9px 12px;gap:10px;border-radius:14px}
-.list .box{width:24px;height:24px}.list .box svg{width:13px;height:13px}
-.list .body{gap:6px}.list .t{font-size:15px}
-.list .cue{padding:6px 10px;font-size:14px;line-height:1.45;border-radius:10px}
-.list .say{padding:6px 12px;border-radius:10px;box-shadow:none}.list .say b.l{display:none}
-.list .say p{font-size:20px;line-height:1.45}.list .say strong{text-underline-offset:2px}
-.list .row{padding:6px 10px;border-width:1.5px}.list .t{font-size:17px}.list .tag{font-size:12px;padding:1px 8px}
-.list .cue{padding:6px 12px;font-size:16px;line-height:1.45}.list .body{gap:4px}
-.list .pick{padding:10px 12px;gap:6px}.list .seg button{min-height:36px;padding:6px 12px}
-.rem{margin:0;border:2px solid var(--orange)}
-.list .body{display:grid;grid-template-columns:190px minmax(0,1fr);column-gap:12px;row-gap:4px;align-items:start}
-.list .body>.t{grid-row:span 2;flex-direction:column;align-items:flex-start;gap:3px;padding-top:2px}
-.list .body>.cue,.list .body>.say{grid-column:2}
-@media(max-width:700px){.list .body{grid-template-columns:1fr}.list .body>.t{grid-row:auto;flex-direction:row}.list .body>.cue,.list .body>.say{grid-column:1}.list .pick{grid-template-columns:1fr}}
-@media(min-width:1081px){.inav{display:none}}
-.lc{display:flex;flex-direction:column;gap:8px;flex:1;min-height:0}
-.lc-h{display:flex;align-items:center;justify-content:space-between}.lc-h h2{margin:0}
-.lc-b{border:0;border-radius:10px;padding:7px 14px;background:var(--grad);color:#fff;font-weight:800}
-.lc-box{flex:1;min-height:260px;max-height:420px;overflow-y:auto;border:2px solid var(--line);border-radius:14px;padding:12px 16px;background:var(--panel);font-size:22px;line-height:1.45;color:var(--ink);white-space:pre-wrap}
-.lc-box i{opacity:.6;font-style:normal}.lc-box .ph{font-size:15px;color:var(--muted)}
-.lc-m{margin:0;font-size:13px;color:var(--muted)}
-main{padding-top:18px;gap:12px}.hd h2{font-size:clamp(24px,2.6vw,30px)}
-@media(max-width:1080px){.wrap{grid-template-columns:200px minmax(0,1fr)}.side{position:static;height:auto;grid-column:1/-1;border-left:0;border-top:2px solid var(--line)}}
-@media(max-width:700px){.wrap{grid-template-columns:1fr}.rail{border-right:0;border-bottom:2px solid var(--line);flex-direction:row;overflow-x:auto}.rail h2,.tip{display:none}.stg{flex:none}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.fin .miss-l{background:#fff;color:var(--ink);border-radius:14px;padding:12px 14px;margin-top:12px}
+.fin .miss-l button{display:block;text-align:left;padding:4px 0;font-weight:600;color:var(--amber)}
+
+.side{border-left:2px solid var(--line);padding:22px 18px;display:flex;flex-direction:column;gap:18px;position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto}
+.pct{font:700 46px/1 "Space Grotesk",monospace;color:var(--pink)}
+.bar{height:10px;border-radius:99px;background:var(--tint);overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--grad);transition:width .4s}
+.left{margin-top:8px;font-size:14px;color:var(--ink2);display:flex;gap:12px;flex-wrap:wrap}.left b{color:var(--ink)}
+.left button{color:var(--amber);font-weight:700}
+.rem{background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:14px 16px}
+.rem ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:7px}
+.rem li{display:flex;gap:9px;font-size:16px;line-height:1.45;color:var(--ink2)}
+.rem li::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--grad);margin-top:8px}
+.rem li b{color:var(--ink)}
+.rem .sub{margin-top:12px;padding-top:12px;border-top:2px solid var(--line)}
+.qa{background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:14px 16px}
+.qa-f{display:flex;gap:8px}
+.qa-f input{flex:1;border:2px solid var(--line);border-radius:12px;padding:9px 12px;font:16px Inter;color:var(--ink);background:var(--bg)}
+.qa-f input:focus{outline:none;border-color:var(--coral)}
+.qa-add{background:var(--grad);color:#fff;font-weight:800;border-radius:12px;padding:0 16px;min-height:42px}
+.qa-l{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.qa-l li{display:flex;gap:10px;align-items:flex-start;background:var(--tint);border-radius:12px;padding:9px 10px 9px 14px;font-size:16px;line-height:1.45;color:var(--ink)}
+.qa-l li span{flex:1}
+.qa-l li button{flex:none;width:28px;height:28px;border-radius:8px;color:var(--muted);font-weight:700}
+.qa-l li button:hover{background:#fff;color:#B91C1C}
+.qa-e{font-size:14px;color:var(--muted);background:none!important;padding:0!important}
+.dock-box{height:340px;border:2px dashed var(--line);border-radius:16px;display:grid;place-items:center;text-align:center;padding:20px;color:var(--muted);font-size:14px;background:var(--tint)}
+
+.btn-rej{background:#fff;color:#B91C1C;font-weight:800;padding:9px 14px;border-radius:10px;min-height:40px;font-size:15px;border:2px solid #fff;box-shadow:0 0 0 2px rgba(185,28,28,.0)}
+.btn-rej:hover{background:#FEF2F2}
+.modal{position:fixed;inset:0;z-index:50;background:rgba(59,18,48,.55);backdrop-filter:blur(3px);display:flex;align-items:flex-start;justify-content:center;padding:4vh 16px;overflow:auto;animation:mfade .18s ease}
+.modal[hidden]{display:none}
+@keyframes mfade{from{opacity:0}to{opacity:1}}
+.mcard{background:var(--bg);border-radius:24px;max-width:860px;width:100%;padding:26px clamp(18px,3vw,34px);display:flex;flex-direction:column;gap:18px;box-shadow:0 30px 60px -20px rgba(0,0,0,.45);animation:mup .2s ease}
+@keyframes mup{from{transform:translateY(12px)}to{transform:none}}
+.mhd{display:flex;align-items:center;gap:12px}
+.mhd h2{margin:0;font:700 clamp(26px,3vw,34px)/1.1 "Space Grotesk",sans-serif;color:var(--pink)}
+.mx{margin-left:auto;width:40px;height:40px;border-radius:12px;border:2px solid var(--line);background:var(--panel);font-size:18px;font-weight:700}
+.mwhen{margin:0;background:var(--tint);border-radius:14px;padding:12px 16px;font-size:16px;color:var(--ink2)}.mwhen b{color:var(--ink)}
+.mstep{display:flex;gap:14px;align-items:flex-start}
+.ms{flex:none;width:32px;height:32px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center;font-weight:800;margin-top:2px}
+.mstep>div{flex:1}.mstep h3{margin:0 0 8px;font-size:17px;font-weight:700;color:var(--ink)}
+@media(max-width:1180px){.wrap{grid-template-columns:210px minmax(0,1fr)}.side{position:static;max-height:none;grid-column:1/-1;border-left:0;border-top:2px solid var(--line);display:grid;grid-template-columns:1fr 1fr}.dock-wrap{display:none}}
+@media(max-width:700px){.wrap{grid-template-columns:1fr}.rail{border-right:0;border-bottom:2px solid var(--line);flex-direction:row;overflow-x:auto}.rail h2,.tip{display:none}.stg{flex:none}.side{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 <header class="top">
   <h1>GloBird call teleprompter</h1>
-  <div class="sp"><span class="chip" id="ctx"></span><span class="timer" id="tm" title="Call time">00:00</span><button class="btn-w" id="newcall">New call</button></div>
+  <div class="sp"><button class="btn-rej" id="rejbtn">Need to Reject??</button><span class="chip" id="ctx"></span><span class="timer" id="tm">00:00</span><button class="btn-w" id="newcall">New call</button></div>
 </header>
+<div class="modal" id="rej" hidden role="dialog" aria-modal="true" aria-labelledby="rejt">
+  <div class="mcard">
+    <div class="mhd"><h2 id="rejt">Rejecting a customer</h2><button class="mx" id="rejx" aria-label="Close">✕</button></div>
+    <p class="mwhen"><b>Use when:</b> they need an urgent or same-day connection and GloBird is <b>not the FRMP</b> (the retailer already responsible for the site). Stay warm. Don’t blame them, and leave the door open for later.</p>
+    <div class="mstep"><span class="ms">1</span><div><h3>Say this first</h3><div class="say"><b class="l">SAY THIS</b><p>“As a smaller retailer, we’re unable to offer urgent connections. You may wish to sign up with another retailer first for an immediate connection, and then consider transferring to us later.”</p></div></div></div>
+    <div class="mstep"><span class="ms">2</span><div><h3>If they ask why</h3><div class="say"><b class="l">SAY THIS</b><p>“Totally fair question. We’re not the retailer currently looking after your property, so we’d need to go through the network to set it up. That takes a little time, so we can’t promise power on the day you need it, and I don’t want to leave you without it.”</p></div></div></div>
+    <div class="mstep"><span class="ms">3</span><div><h3>If they push back</h3><div class="say"><b class="l">SAY THIS</b><p>“I completely understand, and I wish I could do it today. The quickest way to get power on is with a retailer who can connect you straight away. Once you’re settled in, switching to us is easy and free, and we’d love to have you.”</p></div></div></div>
+    <div class="mstep"><span class="ms">4</span><div><h3>Close kindly</h3><div class="say"><b class="l">SAY THIS</b><p>“Thanks so much for thinking of GloBird. Give us a call any time when you’re ready to switch. Is there anything else I can help with today?”</p></div></div></div>
+    <button class="next-b" id="rejdone" style="align-self:flex-start">Back to the call</button>
+  </div>
+</div>
 <div class="wrap">
   <nav class="rail" aria-label="Stages"><h2>STAGES</h2><div id="rail" style="display:contents"></div>
-    <div class="tip"><kbd>Space</kbd> ticks the next line. <kbd>←</kbd> <kbd>→</kbd> step back or forward.</div></nav>
+    <div class="tip"><kbd>Space</kbd> ticks the next line. <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> answer a question. <kbd>←</kbd> <kbd>→</kbd> change stage.</div></nav>
   <main id="main" aria-live="polite"></main>
   <aside class="side">
-    <div><h2>CALL PROGRESS</h2><div class="pct" id="pct">0%</div><div class="bar"><i id="bar" style="width:0"></i></div></div>
-    <div class="lc"><div class="lc-h"><h2>LIVE CAPTIONS</h2><button class="lc-b" id="lcb">Start</button></div><div class="lc-box" id="lct" aria-live="polite"></div><p class="lc-m" id="lcm"></p></div>
-    <div class="nav"><button class="back" id="back">Back</button><button class="next" id="next">Next</button></div>
+    <div><h2>CALL PROGRESS</h2><div class="pct" id="pct">0%</div><div class="bar"><i id="bar" style="width:0"></i></div><div class="left" id="left"></div></div>
+    <div class="qa"><h2>MY QA REMINDERS</h2>
+      <form class="qa-f" id="qaf"><input id="qai" type="text" maxlength="200" placeholder="Where did QA mark you down?" aria-label="Add a QA reminder"><button type="submit" class="qa-add">Add</button></form>
+      <ul class="qa-l" id="qal"></ul></div>
+    <div class="rem" id="rem"></div>
   </aside>
 </div>
 <script>
 {
-const KEY="gb-teleprompter-v4";
-let S={picked:{},journey:"movein",fuel:"both",state:"VIC",dist:"Standard",meter:"smart",gdist:"agn",done:{},stage:0,notes:"",t0:Date.now()};
+
+const KEY="gb-prompter-v5";
+const BLANK=()=>({stage:0,picked:{},journey:"movein",fuel:"both",state:"VIC",dist:"Standard",meter:"smart",gdist:"agn",done:{},ans:{},sig:{},open:{},t0:Date.now()});
+let S=BLANK();
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-const B=t=>"<strong>"+t+"</strong>";
+const E=t=>'<span class="em">'+t+'</span>';
 const hasE=()=>S.fuel!=="gas", hasG=()=>S.fuel!=="elec", isSmart=()=>S.state==="VIC"||S.meter!=="basic";
+const mv=()=>S.journey==="movein";
 const DIST={VIC:["Standard"],NSW:["Ausgrid","Endeavour Energy","Essential Energy"],QLD:["Energex"],SA:["SA Power Networks"]};
+const SNAME={VIC:"Victoria",NSW:"New South Wales",QLD:"Queensland",SA:"South Australia"};
 
-/* ---- Move-in connection fee scripting: kept exactly as the Sales Checklist ---- */
+/* ---------- icons (Lucide) ---------- */
+const I=p=>'<svg class="i" viewBox="0 0 24 24" aria-hidden="true">'+p+'</svg>';
+const IC={
+ ask:I('<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>'),
+ say:I('<path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>'),
+ do:I('<rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>'),
+ shield:I('<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="M12 8v4"/><path d="M12 16h.01"/>'),
+ info:I('<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>'),
+ check:I('<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>'),
+ chev:I('<path d="m6 9 6 6 6-6"/>'),
+ alert:I('<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/>')
+};
+const LABEL={ask:"Ask customer",say:"Tell customer",do:"Your action"};
+const TICK='<svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>';
+const alertHTML=(lv,html)=>'<div class="alert '+lv+'">'+(lv==="red"||lv==="amb"?IC.shield:lv==="grn"?IC.check:IC.info)+'<div>'+html+'</div></div>';
+
+/* ---------- move-in connection fees (business rules unchanged) ---------- */
 const EFEE={"NSW|Ausgrid":{max:"$123.56",usual:"$17.26"},"NSW|Endeavour Energy":{max:"$149.11",usual:"$66.61"},"NSW|Essential Energy":{max:"",usual:"$92.55"}};
 function elecSentence(){
-  const st=S.state;
-  if(st==="VIC")return "In VIC, connection is "+B("$15")+" including GST, "+B("every time")+", even if it’s "+B("not successful")+".";
-  if(st==="QLD")return (isSmart()
-    ?"In QLD with a "+B("smart meter")+", it should be "+B("free")+". If it fails, it can be "+B("up to $165.29")+" including GST. It "+B("may need a site visit")+", so please keep "+B("ongoing clear, safe access")+"."
-    :"In QLD with a "+B("basic or semi-smart meter")+", it should be "+B("free")+", but can be "+B("up to $165.29")+" including GST. It "+B("will need a site visit")+", so please keep "+B("ongoing clear, safe access")+".")
-    +" Whatever the meter, if the site is "+B("disconnected")+", we’ll need to book a "+B("visual site inspection")+".";
-  let site,max,lead;
-  if(st==="SA"){site="$66.54";lead="SA Power Networks"}
-  else{const e=EFEE[st+"|"+S.dist];if(!e)return "";site=e.usual;max=e.max;lead=S.dist}
-  return "With "+lead+", a "+B("remote")+" connection on a "+B("smart meter")+" is "+B("free")+". A "+B("site visit")+" is "+B(site)+" including GST, but "+B("could be higher")+(max?", "+B("up to "+max)+",":"")+" depending on the work.";
+  const st=S.state,inS="In "+SNAME[st]+", ";
+  if(st==="VIC")return inS+"connection costs "+E("$15")+", even if it’s not successful.";
+  if(st==="QLD")return isSmart()
+    ?inS+"smart meters are usually connected remotely, which should be free. If that fails, a site visit costs "+E("up to $165.29")+"."
+    :inS+"a basic or semi-smart meter needs a site visit. It should be free, but can cost "+E("up to $165.29")+".";
+  let site,max;
+  if(st==="SA")site="$66.54";
+  else{const e=EFEE[st+"|"+S.dist];if(!e)return "";site=e.usual;max=e.max}
+  const sv=st==="SA"?"A site visit costs "+E("up to "+site)+"."
+    :"With "+S.dist+", a site visit costs "+E(site)+", but could be higher"+(max?", "+E("up to "+max)+",":"")+" depending on the work.";
+  return isSmart()
+    ?inS+"smart meters are usually connected remotely, which is free. "+sv
+    :inS+"a basic or semi-smart meter needs a site visit. "+(st==="SA"?"It costs "+E("up to "+site)+".":sv);
 }
 function gasShort(){
-  if(S.state==="QLD")return S.gdist==="allgas"?B("$27.15")+" with Allgas":B("$13.20")+" with AGN";
-  if(S.state==="NSW")return B("$19.38")+" with Jemena";
-  if(S.state==="SA")return B("$15.07")+" with AGN";
-  return B("$22");
+  if(S.state==="QLD")return S.gdist==="allgas"?E("$27.15")+" with Allgas":E("$13.20")+" with AGN";
+  if(S.state==="NSW")return E("$19.38")+" with Jemena";
+  if(S.state==="SA")return E("$15.07")+" with AGN";
+  return E("$22");
 }
-const MAINS="If the power is or might be off before the connection date, turn off all "+B("mains switches")+" before then.";
-const MOVEIN_SAY={VIC:[MAINS],NSW:[MAINS,"For a basic or MRIM meter, keep "+B("clear access")+" to the meter for a few business days around the connection date.","If it’s an Ausgrid basic or MRIM meter with no power, you must be "+B("on-site")+" on the day."],SA:[MAINS,"SAPN needs "+B("clear access")+" to the meter and the mains switch, even if the power is on. If there’s any access issue, tell us asap and we can ask them to call you "+B("30 minutes before")+" they arrive."],QLD:[MAINS]};
-const MOVEIN_NOTE={SA:"Please refer to How to book call prior to re-en.",QLD:"We need to capture the potential VSI requirements before taking the next step."};
-function feeLines(){
-  const p=[];
+function feeScript(){
+  const p=["Connection fees "+E("include GST")+" and are per attempt."];
   if(hasE())p.push(elecSentence());
-  if(hasG())p.push("Gas is "+B("one fee")+": "+gasShort()+" including GST.");
-  p.push("All fees are "+B("per attempt, per meter")+", and go on your "+B("first bill")+".");
-  if(hasG()||S.state!=="VIC")p.push("Please keep "+B("clear access")+" on the day.");
-  p.push(B("No exit fees")+" and "+B("no direct debit fees")+".");
-  let m=hasE()?(MOVEIN_SAY[S.state]||[]).filter(x=>x!==MAINS):[];
-  if(hasG())m=m.concat(["For gas, the meter can be read "+B("1 to 2 business days")+" either side of the booked date."]);
-  return ["“"+p.join(" ")+"”"].concat(m.length?["“"+m.join(" ")+"”"]:[]);
+  if(hasG())p.push("For gas, it’s "+gasShort()+".");
+  p.push("We don’t have an admin fee, so we pass on what the distributor charges us on your first bill.");
+  return "“"+p.join(" ")+"”";
 }
-function feeCue(){
-  let h="<b>Read from the screen:</b> main switches <b>OFF</b> if there’s no power · a <b>plugged gas meter</b> has extra fees.<br>Fees are <b>per meter, per attempt</b>. Same-day connection: follow Same Day Connection (much higher in VIC).";
-  if(hasE()&&MOVEIN_NOTE[S.state])h+="<br>"+MOVEIN_NOTE[S.state];
-  if(hasG())h+="<br>Gas: read MTN scripting as the sales portal shows.";
-  return h+"<br>Moving out of a GloBird property? Organise the move-out and update their postal address.";
+const MOVEIN_EXTRA={NSW:["For a basic or MRIM meter, keep "+E("clear access")+" to the meter for a few business days around the connection date."],"NSW|Ausgrid":["If it’s an Ausgrid basic or MRIM meter with no power, you must be "+E("on-site")+" on the day."],SA:["SAPN needs "+E("clear access")+" to the meter and the mains switch, even if the power is on. If there’s any access issue, tell us asap and we can ask them to call you 30 minutes before they arrive."]};
+const MOVEIN_NOTE={SA:"Please refer to How to book call prior to re-en.",QLD:"We need to capture the potential VSI requirements before taking the next step. If the site is <b>disconnected</b>, we need to book a <b>visual site inspection</b>."};
+function moveinExtras(){
+  let m=hasE()?(S.state==="NSW"&&isSmart()?[]:(MOVEIN_EXTRA[S.state]||[]).concat(MOVEIN_EXTRA[S.state+"|"+S.dist]||[])):[];
+  if(hasG())m=m.concat(["For gas, the meter can be read "+E("1 to 2 business days")+" either side of the booked date."]);
+  return m;
 }
-
-/* ---- the call ---- */
-const STAGES=[
- {title:"Open the call",items:[
-  {id:"rec",t:"Intro, reason for the call & recording",tag:"Required",
-   say:()=>["“Hi, you had a "+B("callback")+" with "+B("GloBird Energy")+". Just so you know, this call is "+B("recorded")+" for quality purposes. How are you?”"]}]},
- {title:"Why did they call?",items:[
-  {id:"addr",t:"Grab the address, journey & fuel",tag:"Required",cue:()=>"Get the <b>supply address</b>, set the call type below, then tick to move on.",picker:true},
-  {id:"fees",only:"movein",t:"Move-in connection fees",tag:"Important",cue:feeCue,say:feeLines}],
-  note:()=>'<p class="cue rem"><b>Reminder:</b> check if anyone has <b>life support</b> equipment or a <b>concession card</b>.</p>'},
- {title:"Plan & terms",items:[
-  {id:"price",t:"Prices & discounts",tag:"Required",
-   cue:()=>"<b>Read from the screen:</b> confirm the <b>plan rates</b> and repeat the <b>discounts</b>.",
-   say:()=>["“All prices "+B("include GST")+" and may be "+B("before discount")+". "+B("Conditional discounts")+" come off your "+B("supply and usage")+" charges.”"]},
-  {id:"ref",t:"Reference price & price change",tag:"Required",
-   cue:()=>"<b>Read from the screen:</b> the <b>reference price</b> script for electricity and the <b>price change</b> script for power and gas."},
-  {id:"bill",t:"Billing cycle",tag:"Required",
-   say:()=>["“We bill "+B("every 28 days")+"."+estLine()+"”"]},
-  {id:"checks",t:"ID, life support or concession",tag:"Safety",
-   cue:()=>"Record one point of ID (licence or Medicare) and the <b>licence state</b>. Ask about <b>life support</b> and a <b>concession card</b>.<br><b>Life support YES:</b> tick ‘YES’, no exceptions. Same-day re-en and we’re not FRMP: reject the customer. Transfer: GloBird sends the paperwork and won’t proceed until it’s back. LS for electricity but signing up gas only: treat as normal, don’t tick LS."},
-  {id:"access",show:()=>hasG()||(hasE()&&!isSmart()),t:"Clear, safe meter access",tag:"Important",
-   say:()=>["“Please keep "+B("clear, safe access")+" to your meter"+(hasG()&&hasE()?"s":"")+" at all times.”"]},
-  {id:"switch",only:"transfer",t:"Transfer timeframe",tag:"Important",
-   say:()=>{const e="Power switches over within "+B("2 business days")+" of sign-up.",g="Gas can take "+B("up to 3 weeks")+", as we need a "+B("meter read")+".";return ["“"+(S.fuel==="elec"?e:S.fuel==="gas"?g:e+" "+g)+"”"]}},
-  {id:"plug",only:"movein",t:"Meter plug & main switches",tag:"Important",
-   say:()=>["“"+(hasE()?MAINS+" ":"")+"A "+B("plugged")+" meter has an extra fee, but that’s "+B("very rare")+".”"]},
-  {id:"close",t:"No lock-in & welcome pack",tag:"Required",
-   say:()=>["“There’s "+B("no lock-in contract")+". Your "+B("welcome pack")+" arrives within "+B("5 days")+". It has your "+B("meter number")+", so please check it "+B("matches your physical meter")+".”"]}]}
-];
+function moveinNotes(){
+  const n=["A <b>plugged gas meter</b> has extra fees.","Same-day connection: follow Same Day Connection (much higher in VIC)."];
+  if(hasE()&&MOVEIN_NOTE[S.state])n.push(MOVEIN_NOTE[S.state]);
+  if(hasG())n.push("Gas: read MTN scripting as the sales portal shows.");
+  n.push("Moving out of a GloBird property? Organise the move-out and update their postal address.");
+  return n;
+}
 function estLine(){const e=hasE()&&!isSmart(),g=hasG();if(!e&&!g)return "";
-  return " Your "+(e&&g?"power and gas bills":e?"power bills":"gas bills")+" may be "+B("estimated")+", then "+B("adjusted")+" after a meter read "+B(S.state==="VIC"?"every 2 months":"every 3 months")+".";}
-const vis=it=>(!it.only||it.only===S.journey)&&(!it.show||it.show());
-const items=i=>STAGES[i].items.filter(vis);
-const allItems=()=>STAGES.flatMap((s,i)=>items(i));
-const TICK='<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
-const I=d=>'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg>';
-const IC={home:I("M3 11l9-7 9 7M5 10v10h5v-6h4v6h5V10"),swap:I("M4 8h15l-4-4M20 16H5l4 4"),bolt:I("M13 2L4 14h7l-1 8 9-12h-7z"),flame:I("M12 3c1 4 6 6 6 11a6 6 0 01-12 0c0-3 2-4 3-7 1 2 2 3 3 3-1-2-1-5 0-7z"),gauge:I("M4 18a8 8 0 1116 0M12 18l4-5")};
-const seg=(k,opts)=>'<div class="seg">'+opts.map(o=>'<button data-k="'+k+'" data-v="'+o[0]+'" aria-pressed="'+(!!S.picked[k]&&S[k]===o[0])+'">'+(o[2]||"")+o[1]+'</button>').join("")+'</div>';
-function needed(){const n=["state","fuel"];if(hasE()&&S.state!=="VIC")n.push("meter");n.push("journey");if(S.journey==="movein"){if(hasE()&&S.state!=="VIC")n.push("dist");if(hasG()&&S.state==="QLD")n.push("gdist")}return n}
+  return "Your "+(e&&g?"power and gas bills":e?"power bills":"gas bills")+" may be estimated, then adjusted after a meter read "+E(S.state==="VIC"?"every 2 months":"every 3 months")+".";}
+const LS_RULES="<b>Tick ‘YES’ for Life Support. No exceptions</b>, even if they have a battery or don’t want to register.<ul><li>Same-day re-en and we’re not FRMP: <b>reject the customer</b>.</li><li>Transfer: GloBird sends the life support paperwork. We won’t proceed until it’s back.</li><li>Don’t guarantee onboarding: ID and credit checks still apply.</li><li>LS for electricity but signing up gas only: treat as normal, don’t tick LS.</li></ul>";
+
+/* ---------- picker rules ---------- */
+function needed(){const n=["state"];if(S.state==="NSW"&&hasE())n.push("dist");n.push("fuel");if(hasE()&&S.state!=="VIC")n.push("meter");n.push("journey");if(mv()&&hasG()&&S.state==="QLD")n.push("gdist");return n}
 const picksDone=()=>needed().every(k=>S.picked[k]);
-function picker(){
-  let h='<div class="pick" data-nopick><div class="pk"><span>1. Supply state</span>'+seg("state",["VIC","NSW","QLD","SA"].map(x=>[x,x]))+'</div>'
-   +'<div class="pk"><span>2. Fuel</span>'+seg("fuel",[["elec","Electricity",IC.bolt],["gas","Gas",IC.flame],["both","Both",IC.bolt+IC.flame]])+'</div>';
-  if(hasE()&&S.state!=="VIC")h+='<div class="pk"><span>3. Electricity meter</span>'+seg("meter",[["smart","Smart remote",IC.bolt],["basic","Basic or semi-smart",IC.gauge]])+'</div>';
-  h+='<div class="pk"><span>'+(hasE()&&S.state!=="VIC"?"4":"3")+'. Move-in or transfer</span>'+seg("journey",[["movein","Move-in",IC.home],["transfer","Transfer",IC.swap]])+'</div>';
-  if(S.journey==="movein"&&hasE()&&S.state!=="VIC")h+='<div class="pk"><span>Electricity distributor</span>'+seg("dist",DIST[S.state].map(x=>[x,x]))+'</div>';
-  if(S.journey==="movein"){
-    if(hasG()&&S.state==="QLD")h+='<div class="pk"><span>Gas distributor</span>'+seg("gdist",[["agn","Australian Gas Networks"],["allgas","Allgas"]])+'</div>';
-  }
-  if(!picksDone())return h+'<p class="info"><span>i</span><em>Pick each option, then press Next.</em></p></div>';
-  const fl=S.fuel==="elec"?"electricity":S.fuel==="gas"?"gas":"electricity and gas";
-  h+='<p class="info"><span>i</span><em>Showing guidance for a <b>'+(S.journey==="movein"?"move-in":"transfer")+'</b> for <b>'+fl+'</b> in <b>'+S.state+'</b>. '+(S.journey==="movein"?"Confirm the connection fees below.":"Plan &amp; terms are on the next page.")+'</em></p>';
-  return h+'</div>';
-}
-function rowHTML(it){
-  if(it.picker)return picker();
-  const d=!!S.done[it.id];
-  let h='<div class="row'+(d?' done':'')+'" role="checkbox" aria-checked="'+d+'" tabindex="0" data-id="'+it.id+'"><span class="box">'+TICK+'</span><div class="body"><div class="t">'+it.t+'<span class="tag '+it.tag+'">'+it.tag+'</span></div>';
-  if(it.cue)h+='<div class="cue">'+it.cue()+'</div>';
-  if(it.say)h+='<div class="say"><b class="l">SAY THIS</b>'+it.say().map(x=>'<p>'+x+'</p>').join("")+'</div>';
-  h+='</div></div>';
-  if(it.picker)h+=picker();
+
+/* ---------- the call ---------- */
+const SECTIONS=[
+ {id:"open",title:"Open the call",items:[
+  {id:"rec",t:"Intro & recording",k:"say",text:()=>"“Hi, you had a callback with GloBird Energy. Just so you know, this call is "+E("recorded")+" for quality purposes. How are you?”"}]},
+ {id:"details",title:"Call details",items:[
+  {id:"addr",t:"Call type",k:"do",picker:true,text:()=>"Set the call type."},
+  {id:"fees",t:"Connection fees",k:"say",only:"movein",show:()=>!!S.picked.journey,text:feeScript}]},
+ {id:"rates",title:"Confirm the rates",items:[
+  {id:"rates",t:"GST & discounts",k:"say",text:()=>"“All prices "+E("include GST")+" and may be before discount. Conditional discounts come off your supply and usage charges.”"},
+  {id:"accept",t:"Happy to go ahead?",k:"ask",text:()=>"“Are you happy with those rates and ready to go ahead?”",
+   opts:[["yes","Accepted"],["no","Declined"]],
+   guide:a=>a==="no"?alertHTML("amb","Customer hasn’t accepted. Don’t proceed with the sign-up."):""}]},
+ {id:"signup",title:"Sign them up",items:[
+  {id:"id",t:"ID",k:"ask",text:()=>"“Can I please get one point of ID, like your licence or Medicare card?”"},
+  {id:"ls",t:"Life support",k:"ask",text:()=>"“Does anyone at the property use "+E("life support")+" equipment?”",
+   opts:[["yes","Yes"],["no","No"]],
+   pre:()=>alertHTML("amb","If yes, Life Support must be ticked. No exceptions."),
+   guide:a=>a==="yes"?alertHTML("red",LS_RULES):""},
+  {id:"conc",t:"Concession card",k:"ask",text:()=>"“Does anyone in the household have a "+E("concession card")+"?”",
+   opts:[["yes","Yes"],["no","No"]],
+   guide:a=>a==="yes"?alertHTML("grn","Record the concession card details in the portal."):""}]},
+ {id:"next",title:"What happens next",items:[
+  {id:"power",t:"Power on?",k:"ask",only:"movein",show:()=>hasE(),text:()=>"“Is the power currently on at the property?”",
+   opts:[["on","On"],["off","Off"],["unknown","Unknown"]],
+   guide:a=>a==="on"?alertHTML("grn","Power is on, so the main switches can stay on."):""},
+  {id:"nextsay",t:"What happens next",k:"say",text:()=>{
+    const p=[];
+    if(!mv()){p.push("“We will transfer "+(S.fuel==="elec"?"power within "+E("2 business days"):S.fuel==="gas"?"gas within "+E("3 weeks"):"power within "+E("2 business days")+" and gas within "+E("3 weeks"))+". We will cancel with your previous company so you don’t have to.”")}
+    if(mv()&&hasE()&&(S.ans.power==="off"||S.ans.power==="unknown"))p.push("“We will need the "+E("main switches OFF")+" if there is no power supply. If it’s on, we don’t need them off.”");
+    p.push("“Please make sure there is "+E("clear access")+" to your meter"+(hasE()&&hasG()?"s":"")+". They will visit to read the meter to "+(mv()?"activate your account.":"start the transfer.")+(mv()&&moveinExtras().length?" "+moveinExtras().join(" "):"")+"”");
+    p.push("“We will confirm by email and SMS when it’s done, with your "+E("meter numbers")+". Please check they match exactly what the physical meters display.”");
+    return p.map(x=>"<p>"+x+"</p>").join("")}}]},
+ {id:"live",title:"When your account is live",items:[
+  {id:"livesay",t:"Billing, contract & welcome pack",k:"say",text:()=>"<p>“We will bill you "+E("every month")+(hasE()&&hasG()?", gas and electricity together":"")+"."+((hasG()||(hasE()&&!isSmart()))?" "+estLine():"")+"”</p><p>“There’s "+E("no lock-in contract")+" and no exit fees. Your "+E("welcome pack")+" arrives within 5 days.”</p>"},
+  {id:"q",t:"Any questions?",k:"ask",text:()=>"“Do you have any questions before we finish up?”"}]}
+];
+function reminders(){
+  const r=["Check for <b>life support</b> or a <b>concession card</b>.","Record the <b>licence state</b> from the ID.","Read the <b>reference price</b> and <b>price change</b> scripts.","Confirm the <b>conditional discounts</b>."];
+  let h='<h2>Reminders</h2><ul>'+r.map(x=>'<li><span>'+x+'</span></li>').join("")+'</ul>';
+  if(picksDone()&&mv())h+='<div class="sub"><h2>Move-in</h2><ul>'+moveinNotes().map(x=>'<li><span>'+x+'</span></li>').join("")+'</ul></div>';
   return h;
 }
+const vis=it=>(!it.only||it.only===S.journey)&&(!it.show||it.show());
+const secItems=s=>s.items.filter(vis);
+const flat=()=>SECTIONS.flatMap(s=>secItems(s));
+const isDone=it=>it.picker?picksDone():it.opts?!!S.ans[it.id]:!!S.done[it.id];
+const sigOf=it=>it.picker?"":(it.text()+(it.note?it.note():"")).replace(/<[^>]+>/g,"");
+
+/* if the wording changes after an item was done (picks or answers changed), un-tick it so it gets said again */
+function reassess(){
+  let ch=false;
+  flat().forEach(it=>{if(it.opts||it.picker)return;if(S.done[it.id]&&S.sig[it.id]!==undefined&&S.sig[it.id]!==sigOf(it)){delete S.done[it.id];S.changed=S.changed||{};S.changed[it.id]=1;ch=true}});
+  if(ch)save();
+}
+function setDone(it,v){if(v){S.done[it.id]=true;S.sig[it.id]=sigOf(it);if(S.changed)delete S.changed[it.id]}else{delete S.done[it.id]}}
+
+/* ---------- focus model ---------- */
+function focusState(){
+  const all=flat();let last=-1;all.forEach((it,i)=>{if(isDone(it))last=i});
+  let cur=all.findIndex((it,i)=>i>last&&!isDone(it));if(cur<0)cur=all.findIndex(it=>!isDone(it));
+  const miss=all.filter((it,i)=>i<last&&!isDone(it)).map(it=>it.id);
+  return {all,cur:cur>=0?all[cur].id:null,miss};
+}
+
+/* ---------- teleprompter render ---------- */
+const visSecs=()=>SECTIONS.filter(s=>secItems(s).length);
+const seg=(k,opts)=>'<div class="seg">'+opts.map(o=>'<button data-k="'+k+'" data-v="'+o[0]+'" aria-pressed="'+(!!S.picked[k]&&S[k]===o[0])+'">'+o[1]+'</button>').join("")+'</div>';
+function pickerHTML(){
+  const nd=needed(),first=nd.filter(x=>!S.picked[x])[0],row=(k,l,h)=>'<div class="pk'+(k===first?' need':'')+'"><span>'+l+'</span>'+h+'</div>';
+  let h='<div class="pick">'+row("state","1. Supply state",seg("state",["VIC","NSW","QLD","SA"].map(x=>[x,x])));
+  if(S.state==="NSW"&&hasE())h+=row("dist","NSW distributor",seg("dist",DIST.NSW.map(x=>[x,x])));
+  h+=row("fuel","2. Fuel",seg("fuel",[["elec","Electricity"],["gas","Gas"],["both","Both"]]));
+  let n=3;if(hasE()&&S.state!=="VIC")h+=row("meter",(n++)+". Electricity meter",seg("meter",[["smart","Smart remote"],["basic","Basic or semi-smart"]]));
+  h+=row("journey",n+". Move-in or transfer",seg("journey",[["movein","Move-in"],["transfer","Transfer"]]));
+  if(mv()&&hasG()&&S.state==="QLD")h+=row("gdist","Gas distributor",seg("gdist",[["agn","Australian Gas Networks"],["allgas","Allgas"]]));
+  return h+'</div>';
+}
+function rowHTML(it,f){
+  if(it.picker)return pickerHTML();
+  const d=isDone(it),miss=f.miss.indexOf(it.id)>=0,nx=f.cur===it.id,tap=!it.opts;
+  let h='<div class="row'+(d?' done':'')+(miss?' miss':'')+(nx&&!d?' next':'')+(tap?' tap':'')+'" data-id="'+it.id+'"'+(tap?' role="checkbox" aria-checked="'+d+'" tabindex="0"':'')+'>';
+  h+='<span class="box" aria-hidden="true">'+TICK+'</span><div class="body"><div class="t"><span>'+it.t+'</span>'+(miss?'<span class="tag amb">Missed</span>':'')+(S.changed&&S.changed[it.id]&&!d?'<span class="tag amb">Updated, say it again</span>':'')+'</div>';
+  const t=it.text(),inner=t.indexOf("<p>")===0?t:'<p>'+t+'</p>';
+  h+=it.k==="ask"?'<div class="ask"><b class="l">ASK THIS</b>'+inner+'</div>':'<div class="say"><b class="l">SAY THIS</b>'+inner+'</div>';
+  if(it.note){const n=it.note();if(n)h+='<div class="note">'+n+'</div>'}
+  if(it.pre&&!S.ans[it.id])h+=it.pre();
+  if(it.opts)h+='<div class="opts">'+it.opts.map(o=>'<button class="opt" data-ans="'+it.id+'" data-v="'+o[0]+'" aria-pressed="'+(S.ans[it.id]===o[0])+'">'+o[1]+'</button>').join("")+'</div>';
+  if(it.guide&&S.ans[it.id])h+=it.guide(S.ans[it.id]);
+  return h+'</div></div>';
+}
+let popId=null,adv=null;
 function render(){
-  const n=STAGES.length, i=S.stage;
-  document.getElementById("rail").innerHTML=STAGES.map((s,k)=>{const its=items(k),full=its.every(x=>S.done[x.id]);return '<button class="stg'+(k===i?' cur':'')+(full?' done':'')+'" data-s="'+k+'"'+(k===i?' aria-current="step"':'')+'><span class="n">0'+(k+1)+'</span>'+s.title+'<span class="ok">✓</span></button>'}).join("");
-  const fl=S.fuel==="elec"?"Electricity":S.fuel==="gas"?"Gas":"Elec + gas";
-  document.getElementById("ctx").textContent=(S.journey==="movein"?"Move-in":"Transfer")+" · "+fl+" · "+S.state+(S.journey==="movein"&&hasE()&&S.state==="NSW"?" · "+S.dist:"");
-  const all=allItems(),dn=all.filter(x=>S.done[x.id]).length,pc=Math.round(dn/all.length*100);
+  reassess();
+  const f=focusState(),all=f.all,VS=visSecs(),n=VS.length;S.stage=Math.max(0,Math.min(n,S.stage||0));const i=S.stage;
+  const dn=all.filter(isDone).length,pc=all.length?Math.round(dn/all.length*100):0;
   document.getElementById("pct").textContent=pc+"%";document.getElementById("bar").style.width=pc+"%";
+  document.getElementById("left").innerHTML='<span><b>'+(all.length-dn)+'</b> left</span>'+(f.miss.length?'<button id="gomiss">'+f.miss.length+' missed</button>':'');
+  const fl=S.fuel==="elec"?"Electricity":S.fuel==="gas"?"Gas":"Elec + gas";
+  document.getElementById("ctx").textContent=picksDone()?(mv()?"Move-in":"Transfer")+" · "+fl+" · "+S.state+(hasE()&&S.state==="NSW"?" · "+S.dist:"")+(hasE()&&S.state!=="VIC"?" · "+(isSmart()?"Smart":"Basic"):""):"";
+  document.getElementById("rail").innerHTML=VS.map((s,k)=>{const L=secItems(s),full=L.every(isDone),ms=L.some(x=>f.miss.indexOf(x.id)>=0);
+    return '<button class="stg'+(k===i?' cur':'')+(full?' done':'')+(ms?' miss':'')+'" data-s="'+k+'"><span class="n">0'+(k+1)+'</span>'+s.title+'<span class="ok">✓</span><span class="md"></span></button>'}).join("");
+  document.getElementById("rem").innerHTML=reminders();
   const m=document.getElementById("main");
   if(i>=n){
-    const miss=all.filter(x=>!S.done[x.id]);
-    m.innerHTML='<div class="fin"><h3>'+(miss.length?'Almost done':'Call complete')+'</h3><p style="margin:0">'+(miss.length?'Not ticked yet:':'Every line covered. Nice work.')+'</p>'+(miss.length?'<div class="miss">'+miss.map(x=>'• '+x.t).join('<br>')+'</div>':'')+'</div>';
+    const miss=all.filter(x=>!isDone(x));
+    m.innerHTML='<div class="fin"><h3>'+(miss.length?'Almost done':'Call complete')+'</h3><p style="margin:0">'+(miss.length?'Not done yet:':'Every line covered. Nice work.')+'</p>'+(miss.length?'<div class="miss-l">'+miss.map(x=>'<button data-jump="'+x.id+'">• '+(x.t||x.id)+'</button>').join("")+'</div>':'')+'</div><div class="inav"><button class="back-b" data-nav="-1">← Back</button><button class="next-b" data-nav="1">Start a new call</button></div>';
   } else {
-    const L=items(i);S.pos=0;
-    const showFees=i===1&&S.journey==="movein"&&S.picked.journey, L2=L.filter(x=>x.id!=="fees"||showFees);
-    m.innerHTML='<div class="hd"><small>STAGE 0'+(i+1)+' / 0'+n+'</small><h2>'+STAGES[i].title+'</h2></div>'
-      +'<div class="list">'+L2.map(rowHTML).join("")+(STAGES[i].note&&S.picked.journey?STAGES[i].note():"")+'</div>'
-      +'<div class="inav"><button class="back" data-nav="-1">← Back</button><button class="next" data-nav="1">'+nextLabel()+'</button></div>';
+    const s=VS[i],L=secItems(s);
+    m.innerHTML='<div class="hd"><small>STAGE 0'+(i+1)+' / 0'+n+'</small><h2>'+s.title+'</h2></div><div class="list">'+L.map(it=>rowHTML(it,f)).join("")+'</div>'
+      +'<div class="inav"><button class="back-b" data-nav="-1"'+(i===0?' disabled':'')+'>← Back</button><button class="next-b" data-nav="1">'+(i<n-1?'Next: '+VS[i+1].title+' →':'Finish call →')+'</button></div>';
   }
-  document.getElementById("back").disabled=i===0&&!S.pos;
-  document.getElementById("next").textContent=nextLabel();
+  if(popId){const r=document.querySelector('[data-id="'+popId+'"]');if(r&&r.classList.contains("done"))r.classList.add("pop");popId=null}
 }
-function nextLabel(){const n=STAGES.length,i=S.stage;if(i>=n)return "Start a new call";return i<n-1?"Next: "+STAGES[i+1].title+" →":"Finish call →"}
-function go(k,last){S.stage=Math.max(0,Math.min(STAGES.length,k));S.pos=last&&S.stage<STAGES.length?items(S.stage).length-1:0;save();render();window.scrollTo(0,0)}
-function step(d){const n=STAGES.length,i=S.stage;if(i>=n&&d>0){newCall();return}go(i+d)}
-let adv;
-function tick(id){S.done[id]=!S.done[id];save();render();clearTimeout(adv);
-  const i=S.stage;
-  if(S.done[id]&&i<STAGES.length-1&&items(i).every(x=>S.done[x.id])){adv=setTimeout(()=>{if(S.stage===i)go(i+1)},450);return}
-  const r=document.querySelector('[data-id="'+id+'"]');if(r)r.focus({preventScroll:true})}
-function newCall(){S.done={};S.pos=0;S.picked={};S.stage=0;S.notes="";S.t0=Date.now();save();render()}
+function go(k){clearTimeout(adv);S.stage=Math.max(0,Math.min(visSecs().length,k));save();render();window.scrollTo(0,0)}
+function afterDone(){clearTimeout(adv);const VS=visSecs(),i=S.stage;if(i<VS.length&&secItems(VS[i]).every(isDone))adv=setTimeout(()=>{if(S.stage===i)go(i+1)},500)}
+function toggle(id){const it=flat().find(x=>x.id===id);if(!it||it.opts||it.picker)return;const v=!S.done[id];setDone(it,v);if(v)popId=id;save();render();if(v)afterDone()}
+function answer(id,v){S.ans[id]=S.ans[id]===v?undefined:v;if(S.ans[id]===undefined)delete S.ans[id];popId=S.ans[id]?id:null;save();render();
+  const it=flat().find(x=>x.id===id);if(S.ans[id]&&!(it.guide&&it.guide(S.ans[id])))afterDone()}
+function newCall(){clearTimeout(adv);S=BLANK();save();render();window.scrollTo(0,0)}
+function jump(id){const VS=visSecs(),k=VS.findIndex(s=>secItems(s).some(x=>x.id===id));if(k>=0){go(k);const r=document.querySelector('[data-id="'+id+'"]');if(r)r.scrollIntoView({block:"center"})}}
 document.getElementById("main").addEventListener("click",e=>{
-  const b=e.target.closest("[data-k]");if(b){const k=b.dataset.k;S[k]=b.dataset.v;S.picked[k]=1;if(k==="state"){S.dist=DIST[S.state][0];delete S.picked.dist}
-    clearTimeout(adv);const i=S.stage;
-    if(picksDone())S.done.addr=true;else delete S.done.addr;
-    save();render();return}
-  const d=e.target.closest("[data-p]");if(d){S.pos=+d.dataset.p;save();render();return}
-  const nv=e.target.closest("[data-nav]");if(nv){step(+nv.dataset.nav);return}
-  if(e.target.closest("[data-nopick]"))return;
-  const r=e.target.closest("[data-id]");if(r)tick(r.dataset.id);
+  let t;
+  if((t=e.target.closest("[data-k]"))){const k=t.dataset.k;S[k]=t.dataset.v;S.picked[k]=1;if(k==="state"){S.dist=DIST[S.state][0];delete S.picked.dist}save();render();return}
+  if((t=e.target.closest("[data-ans]"))){answer(t.dataset.ans,t.dataset.v);return}
+  if((t=e.target.closest("[data-nav]"))){const d=+t.dataset.nav;if(S.stage>=visSecs().length&&d>0)newCall();else go(S.stage+d);return}
+  if((t=e.target.closest("[data-jump]"))){jump(t.dataset.jump);return}
+  if(e.target.closest("button,a"))return;
+  if((t=e.target.closest(".row.tap")))toggle(t.dataset.id);
 });
-document.getElementById("main").addEventListener("keydown",e=>{const r=e.target.closest&&e.target.closest("[data-id]");if(r&&(e.key===" "||e.key==="Enter")){e.preventDefault();tick(r.dataset.id)}});
+document.querySelector(".side").addEventListener("click",e=>{if(e.target.closest("#gomiss")){const f=focusState();if(f.miss.length)jump(f.miss[0])}});
 document.getElementById("rail").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(b)go(+b.dataset.s)});
-document.getElementById("next").onclick=()=>step(1);
-document.getElementById("back").onclick=()=>step(-1);
 document.getElementById("newcall").onclick=newCall;
-
+/* QA reminders: kept in this browser, survive New call */
+const QK="gb-qa-reminders";let QA=[];try{QA=JSON.parse(localStorage.getItem(QK)||"[]")}catch(e){}
+const qsave=()=>{try{localStorage.setItem(QK,JSON.stringify(QA))}catch(e){}};
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function qdraw(){document.getElementById("qal").innerHTML=QA.length?QA.map((x,i)=>'<li><span>'+esc(x)+'</span><button data-qdel="'+i+'" aria-label="Remove reminder" title="Remove">✕</button></li>').join(""):'<li class="qa-e">Add anything QA picked up, e.g. “Say per attempt with the fees”. It stays here for every call.</li>'}
+document.getElementById("qaf").addEventListener("submit",e=>{e.preventDefault();const i=document.getElementById("qai"),v=i.value.trim();if(!v)return;QA.unshift(v);qsave();i.value="";qdraw()});
+document.getElementById("qal").addEventListener("click",e=>{const b=e.target.closest("[data-qdel]");if(b){QA.splice(+b.dataset.qdel,1);qsave();qdraw()}});
+qdraw();
+const rej=document.getElementById("rej");let rejFrom=null;
+function rejOpen(){rejFrom=document.activeElement;rej.hidden=false;document.body.style.overflow="hidden";document.getElementById("rejx").focus()}
+function rejClose(){rej.hidden=true;document.body.style.overflow="";if(rejFrom)rejFrom.focus()}
+document.getElementById("rejbtn").onclick=rejOpen;document.getElementById("rejx").onclick=rejClose;document.getElementById("rejdone").onclick=rejClose;
+rej.addEventListener("click",e=>{if(e.target===rej)rejClose()});
 document.addEventListener("keydown",e=>{
+  if(!rej.hidden){if(e.key==="Escape")rejClose();return}
   const tg=e.target.tagName;if(tg==="TEXTAREA"||tg==="INPUT"||e.altKey||e.ctrlKey||e.metaKey)return;
-  if(e.key==="ArrowRight")step(1);else if(e.key==="ArrowLeft")step(-1);
-  else if(e.key===" "&&!(e.target.closest&&e.target.closest("[data-id],button"))&&S.stage<STAGES.length){const nx=items(S.stage).find(x=>!S.done[x.id]&&!x.picker);if(nx){e.preventDefault();tick(nx.id)}}
+  if(e.key==="ArrowRight"){go(S.stage+1);return}if(e.key==="ArrowLeft"){go(S.stage-1);return}
+  const VS=visSecs();if(S.stage>=VS.length)return;const L=secItems(VS[S.stage]);
+  if(e.key===" "||e.key==="Enter"){const row=e.target.closest&&e.target.closest(".row.tap");if(row){e.preventDefault();toggle(row.dataset.id);return}
+    if(e.target.closest&&e.target.closest("button"))return;const nx=L.find(x=>!x.opts&&!x.picker&&!isDone(x));if(nx){e.preventDefault();toggle(nx.id)}return}
+  if(/^[1-3]$/.test(e.key)){const q=L.find(x=>x.opts&&!S.ans[x.id])||L.find(x=>x.opts);if(q&&q.opts[+e.key-1]){e.preventDefault();answer(q.id,q.opts[+e.key-1][0])}}
 });
 const tm=document.getElementById("tm");
 setInterval(()=>{const s=Math.floor((Date.now()-(S.t0||Date.now()))/1000);tm.textContent=String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")},1000);
+if(!DIST[S.state]){S.state="VIC";S.dist="Standard"}
 render();
-/* live captions: your mic, shown in a fixed box */
-(function(){
-  const SR=window.SpeechRecognition||window.webkitSpeechRecognition,box=document.getElementById("lct"),btn=document.getElementById("lcb"),msg=document.getElementById("lcm");
-  let fin="",mid="",on=false,r=null;
-  function draw(){btn.textContent=on?"Stop":"Start";
-    if(!fin&&!mid){box.innerHTML='<span class="ph">'+(on?"Listening…":"Press Start to caption your mic.")+'</span>';return}
-    box.textContent=fin;if(mid){const i=document.createElement("i");i.textContent=(fin?" ":"")+mid;box.appendChild(i)}box.scrollTop=box.scrollHeight}
-  if(!SR){btn.hidden=true;msg.textContent="Captions need Chrome or Edge.";draw();return}
-  function make(){const x=new SR();x.lang="en-AU";x.continuous=true;x.interimResults=true;
-    x.onresult=e=>{mid="";for(let k=e.resultIndex;k<e.results.length;k++){const t=e.results[k][0].transcript;if(e.results[k].isFinal){const v=t.trim();if(v)fin+=(fin?"\n":"")+v.charAt(0).toUpperCase()+v.slice(1)}else mid+=t}if(fin.length>6000)fin=fin.slice(-6000);draw()};
-    x.onerror=e=>{if(e.error==="not-allowed"||e.error==="service-not-allowed"){on=false;msg.textContent="Microphone blocked. Allow it in the address bar."}else if(e.error==="audio-capture"){on=false;msg.textContent="No microphone found."}draw()};
-    x.onend=()=>{if(on){try{x.start()}catch(_){setTimeout(()=>{if(on)try{x.start()}catch(_){}},400)}}else draw()};return x}
-  btn.onclick=()=>{if(on){on=false;mid="";try{r&&r.stop()}catch(_){}}else{r=r||make();on=true;msg.textContent="";try{r.start()}catch(_){}}draw()};
-  document.getElementById("newcall").addEventListener("click",()=>{fin="";mid="";draw()});
-  draw();
-})();
 }
 </script>
 </body>
